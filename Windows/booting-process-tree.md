@@ -28,7 +28,7 @@ smss.exe (Session Manager Subsystem)
 
 
 ## Session 0 – System Session (Kernel / System Processes)
-
+```
 smss.exe (Session Manager Subsystem)
 │
 ├──> csrss.exe (Client/Server Runtime Subsystem)
@@ -43,9 +43,9 @@ smss.exe (Session Manager Subsystem)
 │   ├── lsass.exe (Local Security Authority Subsystem Service)
 │   └── lsm.exe (Local Session Manager)
 └──> winlogon.exe (Windows Logon Manager – system tasks)
-
+```
 ## Session 1 – First User Session (Interactive Logon)
-
+```
 csrss.exe (User Client/Server Runtime)
 │
 ├── winlogon.exe (Windows Logon Manager)
@@ -65,3 +65,4 @@ csrss.exe (User Client/Server Runtime)
     ├── smartscreen.exe (Windows SmartScreen)
     ├── msmpeng.exe (Windows Defender / Security)
     └── User apps (cmd.exe, powershell.exe, notepad.exe, Teams, etc.)
+```
