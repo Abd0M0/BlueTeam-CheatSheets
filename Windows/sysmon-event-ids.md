@@ -68,3 +68,18 @@
 | **24** | Clipboard content changed | Detect data exfiltration via clipboard |
 | **255** | Sysmon error | Monitor Sysmon health |
 
+---
+
+### 🔍 PowerShell: Get-WinEvent (Sysmon)
+
+`Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational"`
+
+`Get-WinEvent -FilterHashtable @{logname="Microsoft-Windows-Sysmon/Operational"; id=1}`
+
+`Get-WinEvent -FilterHashtable @{logname="Microsoft-Windows-Sysmon/Operational"; id=3} -MaxEvents 1 | Format-List *`
+
+`Get-WinEvent -LogName 'Microsoft-Windows-Sysmon/Operational' -FilterXPath "*[System/EventID=3 and EventData[Data[@Name='DestinationPort']='4444']]" | Format-List *`
+
+`Get-WinEvent -LogName 'Microsoft-Windows-Sysmon/Operational' -FilterXPath "*[System/EventID=1]"`
+
+`Get-WinEvent -LogName 'Microsoft-Windows-Sysmon/Operational' -FilterXPath "*[System/EventID=1 and EventData[Data[@Name='ProcessId']='<ENTER YOUR PID HERE>']]" | Format-List *`
