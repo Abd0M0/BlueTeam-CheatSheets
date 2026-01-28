@@ -1,6 +1,8 @@
 # 🛡️ Sysmon Event ID Cheat Sheet
 
-**Log Path:**  `Applications and Services Logs/Microsoft/Windows/Sysmon/Operational`
+**Log Path:**  `Event Viewer/Applications and Services Logs/Microsoft/Windows/Sysmon/Operational`
+
+**Sysmon Reference** https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
 
 ---
 
@@ -65,3 +67,4 @@
 | **9** | Raw disk access read | Detect credential theft or forensic evasion |
 | **24** | Clipboard content changed | Detect data exfiltration via clipboard |
 | **255** | Sysmon error | Monitor Sysmon health |
+
