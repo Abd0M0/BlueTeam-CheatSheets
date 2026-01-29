@@ -1,117 +1,111 @@
-# 📝 Windows Event IDs Cheat Sheet
 
-This cheat sheet covers the most common Windows Security Event IDs used in SOC, Incident Response, and Threat Hunting.
+# 📝 Windows Event IDs Cheat Sheet 
 
----
+## 🔐 1. Windows Security Log
 
-## 🔑 1. Authentication & Logon Events
+#### 🔑 Authentication & Logon Events
 
-| Event ID | Description                                    |
-| -------- | ---------------------------------------------- |
-| **4624** | Successful Logon                               |
-| **4625** | Failed Logon                                   |
-| **4634** | Logoff                                         |
-| **4648** | Logon using explicit credentials               |
-| **4672** | Special Privilege Logon (Admins, SYSTEM, etc.) |
-| **4776** | Credential validation attempt                  |
-| **4768** | Kerberos TGT Request (AS-REQ)                  |
-| **4769** | Kerberos Service Ticket Request (TGS-REQ)      |
-| **4771** | Kerberos pre-authentication failed             |
-| **4740** | Account Lockout                                |
-
----
-
-## 👤 2. Account & Privilege Escalation Events
-
-| Event ID | Description                                       |
-| -------- | ------------------------------------------------- |
-| **4720** | User Account Created                              |
-| **4722** | User Account Enabled                              |
-| **4725** | User Account Disabled                             |
-| **4726** | User Account Deleted                              |
-| **4738** | User Account Changed                              |
-| **4756** | User added to an Admin Group                      |
-| **4757** | User removed from an Admin Group                  |
-| **4673** | A privileged service was called                   |
-| **4674** | An operation was performed on a privileged object |
+| Event ID | Description |
+|--------|------------|
+| **4624** | Successful logon |
+| **4625** | Failed logon |
+| **4634** | Logoff |
+| **4648** | Logon using explicit credentials |
+| **4672** | Special privilege logon (Admin / SYSTEM) |
+| **4776** | NTLM credential validation attempt |
+| **4768** | Kerberos TGT request (AS-REQ) |
+| **4769** | Kerberos service ticket request (TGS-REQ) |
+| **4771** | Kerberos pre-authentication failed |
+| **4740** | Account locked out |
 
 ---
 
-## ⚙️ 3. Process Creation & Execution
+#### 👤 Account Management & Privilege Escalation
 
-| Event ID | Description                           |
-| -------- | ------------------------------------- |
-| **4688** | A new process has been created         |
-| **4689** | A process has exited                   |
-| **4697** | Service installed                      |
-| **7030** | Service marked as interactive (persistence) |
-| **7045** | A service was installed in the system  |
-
----
-
-## 🛡️ 4. Security & Group Policy Changes
-
-| Event ID | Description                             |
-| -------- | --------------------------------------- |
-| **1102** | Security Log Cleared (log tampering)    |
-| **4719** | System audit policy changed             |
-| **4732** | User added to a security group          |
-| **4733** | User removed from a security group      |
-| **4735** | Security group modified                 |
-| **4737** | Local group modified                    |
-| **4764** | Group deleted                           |
+| Event ID | Description |
+|--------|------------|
+| **4720** | User account created |
+| **4722** | User account enabled |
+| **4723** | User attempted to change password |
+| **4724** | Password reset (admin action) |
+| **4725** | User account disabled |
+| **4726** | User account deleted |
+| **4738** | User account changed |
+| **4756** | User added to privileged group |
+| **4757** | User removed from privileged group |
+| **4673** | Privileged service was called |
+| **4674** | Operation performed on a privileged object |
 
 ---
 
-## 🌐 5. Network Events & Lateral Movement
+#### ⚙️ Process Creation, Execution & Persistence
 
-| Event ID | Description                                       |
-| -------- | ------------------------------------------------- |
-| **5140** | A network share was accessed                      |
-| **5145** | A network share object was checked                |
-| **5156** | Allowed network connection                        |
-| **5157** | Blocked network connection                        |
-| **4649** | A replay attack was detected                      |
-| **4769** | Kerberos TGS ticket request (Pass-the-Ticket)     |
-| **4776** | NTLM authentication (NTLM relay detection)        |
-
----
-
-## 🕒 6. Malware, Persistence & Suspicious Activities
-
-| Event ID | Description                           |
-| -------- | ------------------------------------- |
-| **4698** | Scheduled Task Created                |
-| **4699** | Scheduled Task Deleted                 |
-| **4700** | Scheduled Task Enabled                 |
-| **4701** | Scheduled Task Disabled                |
-| **4713** | Kerberos policy changed                |
-| **7022** | Service hang detected                  |
-| **7040** | Startup type of a service was changed |
+| Event ID | Description |
+|--------|------------|
+| **4688** | New process created |
+| **4689** | Process exited |
+| **4697** | Service installed |
+| **4698** | Scheduled task created |
+| **4699** | Scheduled task deleted |
+| **4700** | Scheduled task enabled |
+| **4701** | Scheduled task disabled |
 
 ---
 
-## 📂 7. File & Object Access Events
+#### 🌐 Network Access & Lateral Movement
 
-| Event ID | Description                           |
-| -------- | ------------------------------------- |
-| **4656** | File access attempt                   |
-| **4663** | File or object accessed               |
-| **4660** | Object deleted                        |
-| **4661** | Handle requested for an object        |
-| **4670** | Permissions on an object were changed |
-
----
-
-## 🛡️ 8. Windows Defender & Security Alerts
-
-| Event ID | Description                           |
-| -------- | ------------------------------------- |
-| **1116** | Malware detected and action taken     |
-| **1117** | Malware detected but no action taken  |
-| **1118** | Malware removed                       |
-| **5007** | Windows Defender settings modified    |
+| Event ID | Description |
+|--------|------------|
+| **5140** | Network share accessed |
+| **5145** | Network share object checked |
+| **5156** | Allowed network connection |
+| **5157** | Blocked network connection |
+| **4649** | Replay attack detected |
+| **4769** | Kerberos ticket abuse (Pass-the-Ticket) |
+| **4776** | NTLM authentication (relay detection) |
 
 ---
 
-🔎 **Tip:** Prioritize these events for detection rules, as they often indicate malicious or suspicious activity.
+#### 🛡️ Security Policy & Tampering
+
+| Event ID | Description |
+|--------|------------|
+| **1102** | Security log cleared |
+| **4719** | Audit policy changed |
+| **4732** | User added to security group |
+| **4733** | User removed from security group |
+| **4735** | Security group modified |
+| **4737** | Local group modified |
+| **4764** | Group deleted |
+
+<br>
+
+## 🛠️ 2. Windows System Log
+
+#### ⚙️ Service Control Manager (SCM)
+
+| Event ID | Description                                  
+| -------- | --------------------------------------------- |
+| **7022** | Service hung on startup                       |     
+| **7030** | Service marked as interactive (persistence)   |     
+| **7035** | Service control sent (start / stop / restart) |     
+| **7036** |  Service entered the running or stopped state |    
+| **7040** | Service startup type changed                  |     
+| **7045** | A service was installed in the system         |     
+
+<br>
+
+## 🧩 3. Windows Application Log
+
+#### 🛡️ Windows Defender / Antivirus
+
+| Event ID | Description |
+|--------|------------|
+| **1116** | Malware detected and action taken |
+| **1117** | Malware detected but no action taken |
+| **1118** | Malware removed |
+| **5007** | Windows Defender configuration changed |
+
+---
+#### Referance: 
+https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor
