@@ -107,6 +107,15 @@
 | **5007** | Windows Defender configuration changed |
 
 ---
+#### Using CMD: 
+`wevtutil qe Security /c:3 /rd:true /f:text /q:"*[System [(EventID=4624)]]"`
+#### Using PowerShell: 
+ `Get-WinEvent -FilterHashTable @{logname='security';ID=4624;} -MaxEvents 2 | Format-List *`
+ 
 #### Reference : 
-https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor
+- https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor
+- https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+- https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.4
+- https://learn.microsoft.com/en-us/powershell/scripting/samples/creating-get-winevent-queries-with-filterhashtable?view=powershell-7.4
+
 
