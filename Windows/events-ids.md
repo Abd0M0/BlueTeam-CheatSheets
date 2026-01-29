@@ -107,5 +107,6 @@
 | **5007** | Windows Defender configuration changed |
 
 ---
-#### Referance: 
+#### Reference : 
 https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor
+
