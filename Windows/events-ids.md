@@ -106,6 +106,18 @@
 | **1118** | Malware removed |
 | **5007** | Windows Defender configuration changed |
 
+<br>
+
+## 💻 4. PowerShell Operational Log
+
+| Event ID | Description |
+|--------|------------|
+| **4103** | PowerShell **Module Logging** (records cmdlets and parameters executed) |
+| **4104** | PowerShell **Script Block Logging** (records full script content executed) |
+| **4105** | PowerShell **Command started** |
+| **4106** | PowerShell **Command completed** |
+
+
 ---
 #### Using CMD: 
 `wevtutil qe Security /c:3 /rd:true /f:text /q:"*[System [(EventID=4624)]]"`
@@ -117,5 +129,6 @@
 - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
 - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.4
 - https://learn.microsoft.com/en-us/powershell/scripting/samples/creating-get-winevent-queries-with-filterhashtable?view=powershell-7.4
+
 
 
